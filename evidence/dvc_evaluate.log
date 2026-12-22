@@ -1,0 +1,17 @@
+'data/raw.dvc' didn't change, skipping
+WARNING: Process '/home/agent/.local/lib/python3.12/site-packages/dvc/__main__.py repro train evaluate' with (Pid 23), in RWLock-file 'data/processed' had been killed. Auto removed it from the lock file.
+Stage 'prepare' didn't change, skipping
+Stage 'train' didn't change, skipping
+Running stage 'evaluate':
+> python -m src.evaluate
+{'accuracy': 0.9794558544903372, 'macro_f1': 0.5562923276844167, 'weighted_f1': 0.9833335260982993, 'balanced_accuracy': 0.7197413362174853, 'macro_precision': 0.4976021412760694, 'macro_recall': 0.7197413362174853, 'cross_entropy': 0.155744790271269}
+Updating lock file 'dvc.lock'
+
+To track the changes with git, run:
+
+	git add artifacts/.gitignore dvc.lock
+
+To enable auto staging, run:
+
+	dvc config core.autostage true
+Use `dvc push` to send your updates to remote storage.

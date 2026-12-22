@@ -1,0 +1,9 @@
+.git
+.dvc
+data/raw
+data/processed/*.npz
+mlruns
+runtime
+tracking.db
+__pycache__
+evidence

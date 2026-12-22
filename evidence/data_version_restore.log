@@ -1,0 +1,18 @@
+outs:
+- md5: 366d0d6538252d91978bf62bfd6f8e01.dir
+  size: 379117
+  nfiles: 1
+  hash: md5
+  path: version_demo
+outs:
+- md5: f1c54f782796f7c052128219382bb13f.dir
+  size: 720762
+  nfiles: 2
+  hash: md5
+  path: version_demo
+M       data/version_demo/
+1001 data/version_demo/monday_sample.csv
+M       data/version_demo/
+  1001 data/version_demo/monday_sample.csv
+  1001 data/version_demo/tuesday_sample.csv
+  2002 total

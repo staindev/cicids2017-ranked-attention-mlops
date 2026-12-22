@@ -1,0 +1,151 @@
+schema: '2.0'
+stages:
+  prepare:
+    cmd: python -m src.prepare
+    deps:
+    - path: data/raw
+      hash: md5
+      md5: 0ee6182034e4b1b7c8fb21cfc57e4201.dir
+      size: 884647480
+      nfiles: 9
+    - path: src/acquire.py
+      hash: md5
+      md5: 3e46b3e29ee1ad961646a3a02d44fbb8
+      size: 1631
+    - path: src/common.py
+      hash: md5
+      md5: 386df8058ef7c95a6ff8a44e1f13228e
+      size: 380
+    - path: src/prepare.py
+      hash: md5
+      md5: 01e758746d7c2ce496ff1d1724c4074d
+      size: 5572
+    outs:
+    - path: data/processed
+      hash: md5
+      md5: e48463704bcec5cbfca816c13e78dff3.dir
+      size: 175939652
+      nfiles: 4
+    - path: metrics/data_summary.json
+      hash: md5
+      md5: aa96fea38bb95973313d11d4aecfb066
+      size: 2817
+  train:
+    cmd: python -m src.train
+    deps:
+    - path: data/processed
+      hash: md5
+      md5: e48463704bcec5cbfca816c13e78dff3.dir
+      size: 175939652
+      nfiles: 4
+    - path: src/common.py
+      hash: md5
+      md5: 386df8058ef7c95a6ff8a44e1f13228e
+      size: 380
+    - path: src/model.py
+      hash: md5
+      md5: 6c681e9b6e3ecb48ad6b3ad9c0c909a4
+      size: 1851
+    - path: src/train.py
+      hash: md5
+      md5: 64a9d720a3a4e2ee97779517a647dce2
+      size: 5704
+    params:
+      params.yaml:
+        batch_size: 2048
+        cap_per_class: 180000
+        d: 16
+        dropout: 0.1
+        epochs: 8
+        focal_gamma: 2
+        heads: 2
+        layers: 2
+        learning_rate: 0.002
+        models:
+        - ann
+        - unmasked
+        - ranked
+        seed: 42
+        threads: 4
+    outs:
+    - path: artifacts/ann.pt
+      hash: md5
+      md5: 99994024aeda1edb14333f82badbffc2
+      size: 17936
+    - path: artifacts/ranked.pt
+      hash: md5
+      md5: cc6609bc68460801f12731e91dbf5d29
+      size: 25490
+    - path: artifacts/selected.json
+      hash: md5
+      md5: e606d1d7ba4f1fc7cc942412e35e0772
+      size: 503
+    - path: artifacts/unmasked.pt
+      hash: md5
+      md5: 1f46eb289f03b967ea6ab1f5904ff193
+      size: 27482
+    - path: metrics/training_history.csv
+      hash: md5
+      md5: 45731834f5e697fa6dbe1805ea013873
+      size: 3498
+    - path: metrics/validation_comparison.csv
+      hash: md5
+      md5: 0bed2a123ae13a164b657454d0126104
+      size: 910
+  evaluate:
+    cmd: python -m src.evaluate
+    deps:
+    - path: artifacts/ann.pt
+      hash: md5
+      md5: 99994024aeda1edb14333f82badbffc2
+      size: 17936
+    - path: artifacts/ranked.pt
+      hash: md5
+      md5: cc6609bc68460801f12731e91dbf5d29
+      size: 25490
+    - path: artifacts/selected.json
+      hash: md5
+      md5: e606d1d7ba4f1fc7cc942412e35e0772
+      size: 503
+    - path: artifacts/unmasked.pt
+      hash: md5
+      md5: 1f46eb289f03b967ea6ab1f5904ff193
+      size: 27482
+    - path: data/processed
+      hash: md5
+      md5: e48463704bcec5cbfca816c13e78dff3.dir
+      size: 175939652
+      nfiles: 4
+    - path: src/evaluate.py
+      hash: md5
+      md5: d614db5b3b89b5fdf55ad37c6bc3d6af
+      size: 2449
+    - path: src/model.py
+      hash: md5
+      md5: 6c681e9b6e3ecb48ad6b3ad9c0c909a4
+      size: 1851
+    - path: src/train.py
+      hash: md5
+      md5: 64a9d720a3a4e2ee97779517a647dce2
+      size: 5704
+    outs:
+    - path: artifacts/model_registry.json
+      hash: md5
+      md5: 5c2ec7d325a33a4464b226f9b780680d
+      size: 442
+    - path: artifacts/monitor_reference.json
+      hash: md5
+      md5: d13715425881e6f4e809bb4eeb451d30
+      size: 6578
+    - path: metrics/ranked_test.json
+      hash: md5
+      md5: 04c2796b9b9ded9760d72969b7cd0d95
+      size: 5714
+    - path: metrics/test.json
+      hash: md5
+      md5: 91f2ac63fbd2cd95f7ced51cf80e55ff
+      size: 5731
+    - path: metrics/test_comparison.csv
+      hash: md5
+      md5: f2c36e423ebd7c86b2938c68093818d8
+      size: 516

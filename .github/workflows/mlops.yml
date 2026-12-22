@@ -1,0 +1,98 @@
+name: CICIDS2017 MLOps
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: cicids-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: false
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install -r requirements.txt
+      - run: python -m pytest -q
+  train-deploy:
+    if: github.event_name == 'workflow_dispatch' || (github.event_name == 'push' && github.ref == 'refs/heads/main')
+    needs: test
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Install pinned dependencies
+        run: python -m pip install -r requirements.txt
+      - name: Download and verify original flow CSVs
+        run: python -m src.acquire --download
+      - name: Reproduce DVC training and evaluation
+        run: |
+          python -m dvc add data/raw
+          python -m dvc repro --force train evaluate
+          python -m dvc repro evaluate | tee metrics/ci-dvc-repeat.txt
+      - name: Validate actual splits and model artifact
+        run: python -m pytest -q | tee metrics/ci-tests.txt
+      - name: Generate plots and monitoring evidence
+        run: |
+          python -m scripts.plots
+          python -m scripts.test_plots
+          python -m scripts.feature_analysis
+          python -m scripts.demo_monitor
+          python -m scripts.smoke_api
+          CIC_MODEL=ranked CIC_RUNTIME=runtime/ranked python -m scripts.smoke_api
+      - name: Build immutable Docker image
+        run: docker build --tag cicids-ids:${{ github.sha }} .
+      - name: Smoke-test both model releases in Docker
+        shell: bash
+        run: |
+          set -euo pipefail
+          image="cicids-ids:${{ github.sha }}"
+          docker run -d --name ids -p 127.0.0.1:8000:8000 "$image"
+          docker run -d --name ids-ranked -e CIC_MODEL=ranked -p 127.0.0.1:8001:8000 "$image"
+          trap 'docker logs ids || true; docker logs ids-ranked || true; docker rm -f ids ids-ranked || true' EXIT
+          python -c 'import json; m=json.load(open("data/processed/preprocessor.json")); print(json.dumps({"features":dict(zip(m["features"],m["median"]))}))' > /tmp/flow.json
+          for port in 8000 8001; do
+            for i in {1..60}; do
+              if curl -fsS "http://127.0.0.1:$port/health" > "metrics/ci-health-$port.json"; then break; fi
+              sleep 3
+            done
+            curl -fsS "http://127.0.0.1:$port/schema" > "metrics/ci-schema-$port.json"
+            curl -fsS -H 'Content-Type: application/json' -d @/tmp/flow.json "http://127.0.0.1:$port/predict" > "metrics/ci-prediction-$port.json"
+          done
+          python -c 'import json; assert json.load(open("metrics/ci-health-8001.json"))["model"] == "ranked"'
+          docker image inspect "$image" > metrics/ci-image.json
+          docker save "$image" | gzip > cicids-image.tar.gz
+          sha256sum cicids-image.tar.gz > cicids-image.sha256
+      - name: Deliver measured release evidence
+        uses: actions/upload-artifact@v4
+        with:
+          name: cicids-evidence-${{ github.sha }}
+          path: |
+            metrics/
+            figures/
+            evidence/api_smoke_*.json
+            artifacts/
+            data/processed/preprocessor.json
+            data/raw/manifest.json
+            dvc.lock
+            tracking.db
+            mlruns/
+          if-no-files-found: error
+          retention-days: 14
+      - name: Deliver Docker image
+        uses: actions/upload-artifact@v4
+        with:
+          name: cicids-image-${{ github.sha }}
+          path: |
+            cicids-image.tar.gz
+            cicids-image.sha256
+          if-no-files-found: error
+          retention-days: 7

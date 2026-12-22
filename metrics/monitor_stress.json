@@ -1,0 +1,37 @@
+{
+  "predictions": 500,
+  "matched_feedback": 500,
+  "mean_confidence": 0.7550532618165016,
+  "drift_psi": {
+    "Flow IAT Max": 31.014140705535603,
+    "Fwd IAT Max": 31.101903675321424,
+    "Packet Length Mean": 30.880597463909297,
+    "Flow IAT Mean": 30.946464149677958,
+    "Flow Duration": 0.005603083808805933,
+    "Flow Packets/s": 0.0038053846965870283,
+    "Fwd IAT Mean": 0.008990230061212537,
+    "Max Packet Length": 0.0012966827559015902,
+    "Flow IAT Std": 0.007557894398414965,
+    "Packet Length Std": 0.0016033238020663181,
+    "Fwd Header Length": 0.036913410744877716,
+    "Bwd Packets/s": 0.009644294985249713,
+    "Subflow Fwd Bytes": 0.009928743987561087,
+    "Fwd Packet Length Max": 0.003982001384270019,
+    "Fwd Packet Length Mean": 0.036641578184685566,
+    "Bwd Header Length": 0.02873902132197072
+  },
+  "performance": {
+    "accuracy": 0.832,
+    "macro_f1_observed_classes": 0.10092188258127123
+  },
+  "alerts": [
+    "drift:Flow IAT Max",
+    "drift:Fwd IAT Max",
+    "drift:Packet Length Mean",
+    "drift:Flow IAT Mean",
+    "accuracy drop > 0.10"
+  ],
+  "status": "alert",
+  "note": "PSI and accuracy thresholds are demonstration heuristics; observed-class macro F1 is not directly comparable to a 15-class baseline.",
+  "scenario": "synthetic covariate shift, original labels retained"
+}

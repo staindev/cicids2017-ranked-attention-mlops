@@ -1,0 +1,8 @@
+__pycache__/
+.pytest_cache/
+runtime/
+tracking.db
+mlruns/
+data/processed/*.npz
+data/raw/
+artifacts/*.pt

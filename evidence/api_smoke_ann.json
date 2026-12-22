@@ -1,0 +1,56 @@
+{
+  "health": {
+    "status": "ok",
+    "model": "ann",
+    "model_sha256": "bc011ef86b03ea9b421f5f82dbdd22890e147eb43dcf6babee5cb9ffb3b452c1"
+  },
+  "schema": {
+    "features": [
+      "Flow IAT Max",
+      "Fwd IAT Max",
+      "Packet Length Mean",
+      "Flow IAT Mean",
+      "Flow Duration",
+      "Flow Packets/s",
+      "Fwd IAT Mean",
+      "Max Packet Length",
+      "Flow IAT Std",
+      "Packet Length Std",
+      "Fwd Header Length",
+      "Bwd Packets/s",
+      "Subflow Fwd Bytes",
+      "Fwd Packet Length Max",
+      "Fwd Packet Length Mean",
+      "Bwd Header Length"
+    ],
+    "classes": [
+      "BENIGN",
+      "Bot",
+      "DDoS",
+      "DoS GoldenEye",
+      "DoS Hulk",
+      "DoS Slowhttptest",
+      "DoS slowloris",
+      "FTP-Patator",
+      "Heartbleed",
+      "Infiltration",
+      "PortScan",
+      "SSH-Patator",
+      "Web Attack - Brute Force",
+      "Web Attack - Sql Injection",
+      "Web Attack - XSS"
+    ]
+  },
+  "prediction": {
+    "prediction_id": "a504b748-8c7d-4257-9f02-12f5116ca225",
+    "time": "2026-12-22T05:05:55.627591+00:00",
+    "label": "BENIGN",
+    "confidence": 0.9465524554252625,
+    "model_sha256": "bc011ef86b03ea9b421f5f82dbdd22890e147eb43dcf6babee5cb9ffb3b452c1"
+  },
+  "invalid_schema_status": 422,
+  "feedback": {
+    "status": "recorded"
+  },
+  "note": "Local TestClient request, not a Docker or GitHub Actions execution; median vector is a smoke input, not a measured flow."
+}

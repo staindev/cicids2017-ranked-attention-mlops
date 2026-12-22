@@ -1,0 +1,155 @@
+{
+  "files": [
+    {
+      "file": "Friday-WorkingHours-Afternoon-DDos.pcap_ISCX.csv",
+      "rows": 225745
+    },
+    {
+      "file": "Friday-WorkingHours-Afternoon-PortScan.pcap_ISCX.csv",
+      "rows": 286467
+    },
+    {
+      "file": "Friday-WorkingHours-Morning.pcap_ISCX.csv",
+      "rows": 191033
+    },
+    {
+      "file": "Monday-WorkingHours.pcap_ISCX.csv",
+      "rows": 529918
+    },
+    {
+      "file": "Thursday-WorkingHours-Afternoon-Infilteration.pcap_ISCX.csv",
+      "rows": 288602
+    },
+    {
+      "file": "Thursday-WorkingHours-Morning-WebAttacks.pcap_ISCX.csv",
+      "rows": 170366
+    },
+    {
+      "file": "Tuesday-WorkingHours.pcap_ISCX.csv",
+      "rows": 445909
+    },
+    {
+      "file": "Wednesday-workingHours.pcap_ISCX.csv",
+      "rows": 692703
+    }
+  ],
+  "raw_rows": 2830743,
+  "raw_counts": [
+    2273097,
+    1966,
+    128027,
+    10293,
+    231073,
+    5499,
+    5796,
+    7938,
+    11,
+    36,
+    158930,
+    5897,
+    1507,
+    21,
+    652
+  ],
+  "cleaned_rows": 2199163,
+  "conflicting_rows_removed": 83116,
+  "duplicate_rows_removed": 548464,
+  "nonfinite_cells_before_imputation": 5734,
+  "classes": [
+    "BENIGN",
+    "Bot",
+    "DDoS",
+    "DoS GoldenEye",
+    "DoS Hulk",
+    "DoS Slowhttptest",
+    "DoS slowloris",
+    "FTP-Patator",
+    "Heartbleed",
+    "Infiltration",
+    "PortScan",
+    "SSH-Patator",
+    "Web Attack - Brute Force",
+    "Web Attack - Sql Injection",
+    "Web Attack - XSS"
+  ],
+  "split_counts": {
+    "train": [
+      1304089,
+      981,
+      89609,
+      7197,
+      120883,
+      3660,
+      3760,
+      4153,
+      8,
+      25,
+      1296,
+      2253,
+      1029,
+      15,
+      456
+    ],
+    "validation": [
+      279447,
+      210,
+      19202,
+      1542,
+      25903,
+      784,
+      806,
+      890,
+      2,
+      6,
+      277,
+      483,
+      221,
+      3,
+      98
+    ],
+    "test": [
+      279448,
+      210,
+      19202,
+      1543,
+      25904,
+      784,
+      806,
+      890,
+      1,
+      5,
+      278,
+      483,
+      220,
+      3,
+      98
+    ]
+  },
+  "split_sizes": {
+    "train": 1539414,
+    "validation": 329874,
+    "test": 329875
+  },
+  "selected_features": [
+    "Flow IAT Max",
+    "Fwd IAT Max",
+    "Packet Length Mean",
+    "Flow IAT Mean",
+    "Flow Duration",
+    "Flow Packets/s",
+    "Fwd IAT Mean",
+    "Max Packet Length",
+    "Flow IAT Std",
+    "Packet Length Std",
+    "Fwd Header Length",
+    "Bwd Packets/s",
+    "Subflow Fwd Bytes",
+    "Fwd Packet Length Max",
+    "Fwd Packet Length Mean",
+    "Bwd Header Length"
+  ],
+  "original_feature_count": 77,
+  "rank_sample_size": 27063,
+  "split": "70/15/15 stratified after duplicate/conflict removal; rounding by sklearn",
+  "dedup_note": "float32 normalized feature-row hash, before splitting; identical-feature conflicting labels removed"
+}

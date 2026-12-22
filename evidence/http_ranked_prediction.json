@@ -1,0 +1,55 @@
+{
+  "health": {
+    "status": "ok",
+    "model": "ranked",
+    "model_sha256": "dca25f49fad12477bc06b4bf4a63c3c0499c4f8fa1552cfa40689f3db1d21234"
+  },
+  "schema": {
+    "features": [
+      "Flow IAT Max",
+      "Fwd IAT Max",
+      "Packet Length Mean",
+      "Flow IAT Mean",
+      "Flow Duration",
+      "Flow Packets/s",
+      "Fwd IAT Mean",
+      "Max Packet Length",
+      "Flow IAT Std",
+      "Packet Length Std",
+      "Fwd Header Length",
+      "Bwd Packets/s",
+      "Subflow Fwd Bytes",
+      "Fwd Packet Length Max",
+      "Fwd Packet Length Mean",
+      "Bwd Header Length"
+    ],
+    "classes": [
+      "BENIGN",
+      "Bot",
+      "DDoS",
+      "DoS GoldenEye",
+      "DoS Hulk",
+      "DoS Slowhttptest",
+      "DoS slowloris",
+      "FTP-Patator",
+      "Heartbleed",
+      "Infiltration",
+      "PortScan",
+      "SSH-Patator",
+      "Web Attack - Brute Force",
+      "Web Attack - Sql Injection",
+      "Web Attack - XSS"
+    ]
+  },
+  "prediction": {
+    "prediction_id": "78a9fbac-4760-42f7-bdb6-96df1edb8285",
+    "time": "2026-12-22T05:06:09.942245+00:00",
+    "label": "BENIGN",
+    "confidence": 0.9755377173423767,
+    "model_sha256": "dca25f49fad12477bc06b4bf4a63c3c0499c4f8fa1552cfa40689f3db1d21234"
+  },
+  "feedback": {
+    "status": "recorded"
+  },
+  "note": "Actual HTTP requests to local Uvicorn process. Input is train medians, not a measured flow."
+}

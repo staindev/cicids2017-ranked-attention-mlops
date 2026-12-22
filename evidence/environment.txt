@@ -1,0 +1,4 @@
+Python Python 3.12.16
+PyTorch 2.6.0+cpu scikit-learn 1.8.0 pandas 2.2.3 numpy 2.3.5 MLflow 3.10.1
+DVC 3.67.1
+Docker command unavailable; no Docker or GitHub Actions execution claimed.

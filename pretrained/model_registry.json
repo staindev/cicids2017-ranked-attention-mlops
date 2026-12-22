@@ -1,0 +1,14 @@
+{
+  "ann": {
+    "sha256": "bc011ef86b03ea9b421f5f82dbdd22890e147eb43dcf6babee5cb9ffb3b452c1",
+    "validation_macro_f1": 0.5550208163553769
+  },
+  "unmasked": {
+    "sha256": "0f61988c27b57d9847c1fa183999477a6827b2a33a94913076cb2bf788ff502f",
+    "validation_macro_f1": 0.5040730244266062
+  },
+  "ranked": {
+    "sha256": "dca25f49fad12477bc06b4bf4a63c3c0499c4f8fa1552cfa40689f3db1d21234",
+    "validation_macro_f1": 0.4388781594538999
+  }
+}

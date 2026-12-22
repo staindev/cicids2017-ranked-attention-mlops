@@ -1,0 +1,63 @@
+stages:
+  prepare:
+    cmd: python -m src.prepare
+    deps:
+      - data/raw
+      - src/acquire.py
+      - src/prepare.py
+      - src/common.py
+    outs:
+      - data/processed
+    metrics:
+      - metrics/data_summary.json:
+          cache: false
+  train:
+    cmd: python -m src.train
+    deps:
+      - data/processed
+      - src/train.py
+      - src/model.py
+      - src/common.py
+    params:
+      - epochs
+      - seed
+      - cap_per_class
+      - batch_size
+      - learning_rate
+      - d
+      - heads
+      - layers
+      - dropout
+      - focal_gamma
+      - threads
+      - models
+    outs:
+      - artifacts/ann.pt
+      - artifacts/unmasked.pt
+      - artifacts/ranked.pt
+      - artifacts/selected.json
+      - metrics/training_history.csv:
+          cache: false
+      - metrics/validation_comparison.csv:
+          cache: false
+  evaluate:
+    cmd: python -m src.evaluate
+    deps:
+      - data/processed
+      - artifacts/selected.json
+      - artifacts/ann.pt
+      - artifacts/unmasked.pt
+      - artifacts/ranked.pt
+      - src/evaluate.py
+      - src/train.py
+      - src/model.py
+    outs:
+      - artifacts/monitor_reference.json
+      - artifacts/model_registry.json
+    metrics:
+      - metrics/test.json:
+          cache: false
+      - metrics/ranked_test.json:
+          cache: false
+      - metrics/test_comparison.csv:
+          cache: false
